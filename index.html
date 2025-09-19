@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Beta Access Program</title>
+<style>
+  :root { --gap-size: 20px; }
+  body {
+    background: #0b0b0d; color: #eaeaea; font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+  }
+  header {
+    text-align: center; padding: 40px 20px 20px; border-bottom: 2px solid #222;
+  }
+  .tag {
+    display: inline-block; font-size: 0.75rem; color: #0a0a0c;
+    background: linear-gradient(90deg, #7bff9d, #59d5ff);
+    padding: 4px 10px; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px;
+  }
+  h1 { font-size: 2.5rem; font-weight: 900; text-transform: uppercase; margin: 0; }
+  .tagline { font-size: 0.9rem; color: #aaa; margin-top: 6px; letter-spacing: 1px; }
+  main { max-width: 900px; margin: 0 auto; padding: 20px; }
+
+  .gap-control {
+    background: #111; border: 2px solid #222; padding: 10px; margin-bottom: 20px;
+    display: inline-flex; align-items: center; gap: 10px; font-size: 0.9rem;
+  }
+  .gap-control input {
+    width: 60px; padding: 4px; background: #0d0d0f; border: 2px solid #222; color: #fff;
+  }
+
+  form { background: #111; border: 2px solid #222; padding: 20px; }
+  label {
+    display: block; font-weight: bold; margin-bottom: 6px; text-transform: uppercase; font-size: 0.85rem;
+  }
+  input, textarea {
+    width: 100%; padding: 10px; background: #0d0d0f; border: 2px solid #222; color: #fff;
+    font-size: 0.9rem; margin-bottom: 16px; outline: none;
+  }
+  input:focus, textarea:focus { border-color: #7bff9d; }
+
+  .tos {
+    background: #0d0d0f; border: 2px solid #222; padding: 14px; font-size: 0.85rem;
+    max-height: 300px; overflow-y: auto; line-height: 1.4;
+  }
+  .tos h3 { margin-top: 0; font-size: 1rem; text-transform: uppercase; }
+  .tos ol { padding-left: 20px; }
+
+  .form-actions {
+    display: flex; align-items: center; gap: var(--gap-size); margin-top: 10px; flex-wrap: wrap;
+  }
+
+  /* Checkbox block = column: box on top, label under it */
+  .checkbox {
+    display: inline-flex; flex-direction: column; align-items: flex-start; gap: 6px;
+    margin: 0;
+  }
+  .checkbox input { margin: 0; flex-shrink: 0; }
+  .checkbox label {
+    margin: 0; line-height: 1.2; text-transform: uppercase; font-weight: bold;
+    max-width: 380px; /* tweak this width to control wrapping under the box */
+  }
+
+  button {
+    background: #1a1a1a; border: 2px solid #7bff9d; color: #7bff9d;
+    padding: 12px 20px; font-weight: bold; text-transform: uppercase; cursor: pointer; font-size: 0.9rem; white-space: nowrap;
+  }
+  button:hover { background: #7bff9d; color: #0b0b0d; }
+
+  /* Mobile: stack nicely */
+  @media (max-width: 560px) {
+    .form-actions { align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="tag">Beta Access Program</div>
+  <h1>Tester Agreement & Enrollment</h1>
+  <div class="tagline">Commit to testing every update. Receive rewards. Shape the game.</div>
+</header>
+
+<main>
+  <!-- Live spacing control -->
+  <div class="gap-control">
+    <label for="gapInput">Gap</label>
+    <input type="number" id="gapInput" value="20" min="0" max="100"> px
+  </div>
+
+  <form id="betaForm">
+    <label for="roblox">Roblox Username</label>
+    <input type="text" id="roblox" name="roblox" placeholder="Your Roblox username" required>
+
+    <label for="email">Email Address</label>
+    <input type="email" id="email" name="email" placeholder="you@example.com" required>
+
+    <label for="experience">Testing Experience</label>
+    <textarea id="experience" name="experience" placeholder="Tell us about your testing experience..."></textarea>
+
+    <div class="tos">
+      <h3>Terms of Service</h3>
+      <ol>
+        <li>You agree to test every update within 72 hours of release.</li>
+        <li>You will receive current and future gamepasses for testing purposes only.</li>
+        <li>Gamepasses are non-transferable and may be revoked at any time.</li>
+        <li>You will submit bug reports using the official format provided.</li>
+        <li>You will not share unreleased content, leaks, or internal discussions.</li>
+        <li>You will not exploit, hack, or attempt to bypass game systems.</li>
+        <li>Feedback must be constructive and relevant to the build tested.</li>
+        <li>You consent to gameplay telemetry and crash log collection.</li>
+        <li>No resale, trade, or monetization of beta access or rewards.</li>
+        <li>Access may be revoked for inactivity or violation of terms.</li>
+        <li>You acknowledge beta builds may cause data loss or instability.</li>
+        <li>You will respect all other testers and staff members.</li>
+        <li>You will not impersonate developers or other testers.</li>
+        <li>All content submitted may be used in promotional materials.</li>
+        <li>You will not use offensive or discriminatory language.</li>
+        <li>You will report exploits immediately and privately to staff.</li>
+        <li>You will not attempt to reverse-engineer or decompile the game.</li>
+        <li>Participation is voluntary and may be ended by either party.</li>
+        <li>These terms may be updated at any time with notice.</li>
+        <li>By agreeing, you accept all risks associated with beta participation.</li>
+      </ol>
+    </div>
+
+    <div class="form-actions">
+      <div class="checkbox">
+        <input type="checkbox" id="agree" required>
+        <label for="agree">I have read and agree to the Terms of Service</label>
+      </div>
+      <button type="submit">Submit Application</button>
+    </div>
+  </form>
+</main>
+
+<script>
+  // Gap control
+  const gapInput = document.getElementById('gapInput');
+  const applyGap = () => document.documentElement.style.setProperty('--gap-size', gapInput.value + 'px');
+  gapInput.addEventListener('input', applyGap);
+  applyGap();
+
+  // Discord webhook submission
+  document.getElementById('betaForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const roblox = document.getElementById('roblox').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const experience = document.getElementById('experience').value.trim();
+
+    if (!roblox || !email || !document.getElementById('agree').checked) {
+      alert("Please fill in all required fields and agree to the terms.");
+      return;
+    }
+
+    const webhookURL = "https://discord.com/api/webhooks/1418701085626994800/2gzcWjF_IR_pIVy0eGwHb1sERL1sL1s3vBN5MyG7RCYgoD_Cf1I7-lZKbXQHYCMvzsH3";
+    const payload = {
+      content: `**New Beta Application**\n**Roblox Username:** ${roblox}\n**Email:** ${email}\n**Experience:** ${experience || "N/A"}`
+    };
+
+    try {
+      const res = await fetch(webhookURL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      if (res.ok) {
+        alert("Application sent successfully!");
+        e.target.reset();
+      } else {
+        alert("Failed to send application. Check console for details.");
+        console.error(await res.text());
+      }
+    } catch (err) {
+      alert("Error sending application. Check console for details.");
+      console.error(err);
+    }
+  });
+</script>
+</body>
+</html>
